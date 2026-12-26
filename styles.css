@@ -1488,19 +1488,71 @@ body.dark .search-field select {
     border-color: #6fe3b2
 }
 
-.contact-form .form-feedback {
-    font-weight: 700
-}
-
-.contact-form .form-feedback.success {
-    color: #8ff0c4
-}
-
-.contact-form .form-feedback.error {
-    color: #ffaaaa
-}
-
 .contact-form select:focus-visible {
     outline: 2px solid #b6a3ff;
     outline-offset: 2px
+}
+
+/* ===== ЛР №14: избранное, статус формы ===== */
+[hidden] {
+    display: none !important
+}
+
+.project-card {
+    position: relative
+}
+
+.favorite-button {
+    position: absolute;
+    top: .8rem;
+    right: .8rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #e0245e;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15)
+}
+
+.form-status {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-weight: 700
+}
+
+.form-status.loading {
+    color: #c7b7ff
+}
+
+.form-status.success {
+    color: #8ff0c4
+}
+
+.form-status.error {
+    color: #ffaaaa
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid #57546e;
+    border-top-color: #c7b7ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.contact-form .button:disabled {
+    opacity: .6;
+    cursor: not-allowed
 }

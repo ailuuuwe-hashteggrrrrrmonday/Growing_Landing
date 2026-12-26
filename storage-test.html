@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Проверка localStorage (ЛР №14, задание 2)</title>
+</head>
+<body>
+<h1>Проверка localStorage</h1>
+<p><strong>Внимание:</strong> <code>localStorage.clear()</code> удаляет ВСЕ ключи текущего origin, включая тему, фильтры и избранное
+    основного сайта. Открывайте эту страницу на отдельном origin (например, на другом порту: <code>http://localhost:5501</code>),
+    а не вместе с сайтом.</p>
+<p>Откройте DevTools → Application → Local Storage и смотрите ключи; результаты — в Console.</p>
+<button type="button" id="run">Выполнить setItem / getItem / key / length / removeItem</button>
+<button type="button" id="clear">clear()</button>
+
+<script>
+    document.querySelector("#run").addEventListener("click", () => {
+        localStorage.setItem("demo", "42");
+        console.log(localStorage.getItem("demo"));      // "42"
+        console.log(localStorage.getItem("missing"));   // null
+        console.log(localStorage.key(0));               // имя первого ключа
+        console.log(localStorage.length);               // количество ключей
+        localStorage.removeItem("demo");
+        console.log(localStorage.getItem("demo"));      // null
+        localStorage.setItem("demo", "42");             // оставим значение, чтобы проверить его после F5
+    });
+
+    document.querySelector("#clear").addEventListener("click", () => {
+        localStorage.clear();
+        console.log(localStorage.length);               // 0
+    });
+</script>
+</body>
+</html>
