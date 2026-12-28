@@ -1,6 +1,6 @@
 // ===== ЛР №8. Объекты =====
 const developer = {
-    name: "Алина",
+    name: "ailuu",
     position: "Frontend Developer",
     age: 19,
     projectCount: 2,
